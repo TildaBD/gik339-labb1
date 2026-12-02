@@ -13,11 +13,21 @@ console.log(type);
 //console.log(name);
 //console.log(age);
 
-/* Refletion uppgift 2: 
-Det går att använda var  utanför och inne i blocket, 
-medans const och let enbart går att använda inne i blocket. När man placerar console.log()
-i inre bocket så är alla tre variablerna fungerande, men eftersom const och let är begränsade
-så fungerar de inte utanför vilket var gör.*/
+/* Reflektion uppgift 2: 
+var har function scope, det innebär att variabeln är åtkomlig inom hela funktionen, alltså
+att den ej är begränsad till ett enskilt block. const och let har block-scope
+och det innebär att de endast är åtkomliga inom blocket där de deklareras.
+
+const kan inte bli tilldelad ett nytt värde vilket let och var kan. var kan deklareras
+flera gånger inom samma scope vilket let och const inte kan.
+
+Hoisting är en skillnad i exekveringen. Det betyder att JavaScript tar hand om
+deklarationerna innan koden körs. const och let kan inte användas innan
+deklarationsraden körts vilket är en period som kallas The Dead Zone. Men var kan 
+användas före sin deklarationsrad och tilldelas värdet undefined
+
+I min kod fungerar name och age endast inne i blocket eftersom de har block-scope.
+Type fungerar även utanför blocket eftersom var har function scope.*/
 
 //Uppgift 3 och 4
 const add = (num1, num2) => {
@@ -31,11 +41,11 @@ const add = (num1, num2) => {
     !(num1 === null || num1 === undefined) &&
     !(num2 === null || num2 === undefined) &&
     typeof num1 === "number" &&
-    typeof num2 === "number"
+    typeof num2 === "number" &&
+    !Number.isNaN(num1) &&
+    !Number.isNaN(num2)
   ) {
     return num1 + num2;
-  } else {
-    console.log("Error: Invalid input.");
   }
 };
 
@@ -45,9 +55,24 @@ så hade det fortfarande fungerat, men det som skiljer let från const är att l
 det möjligt för variabeln att få ett nytt värde. Om jag hade använt en funktionsdeklaration istället
 så hade det sett ut så här:
 
-function  add(num1, num2) {
+function add(num1, num2) {
+  console.log(num1 == 0);
+  console.log(num2 === "0");
+  console.log(num2 === 0);
+  console.log(num1 == NaN);
+
+  console.log(num1 ? "truthy" : "falsy");
+  if (
+    !(num1 === null || num1 === undefined) &&
+    !(num2 === null || num2 === undefined) &&
+    typeof num1 === "number" &&
+    typeof num2 === "number" &&
+    !Number.isNaN(num1) &&
+    !Number.isNaN(num2)
+  ) {
     return num1 + num2;
-}
+  }
+};
 
 När en funktion returnerar något (return) så betyder det att den skickar tillbaka ett resultat.
  I detta fall så skickar funktionen tillbaka summan av num1 och num2. */
@@ -62,7 +87,13 @@ Skillnaden mellan att anvönda två och tre likhetstecken (== och ===)
 strikt jämförelse. 
 
 Jag löste if-satsens villkor för att kontrollera att parameterna inte är null eller undefined
-genom att använda logiska operatorer (&& och ||) för att granska flera villkor.*/
+genom att använda logiska operatorer (&& och ||) för att granska flera villkor.
+
+En kontroll som jag missaade var att kontrollera om värdena är NaN. Anledningen är
+att typeof NaN faktiskt returnerar "number" i JavaScript. Det innebär att min tidigare
+kontroll kunde godkänna NaN trots att det inte är ett giltigt tal att addera.
+För att lösa detta har jag lagt till !Number.isNaN() för båda parametrarna.
+Det kontrollerar att värdena inte är NaN.*/
 
 //Uppgift 5
 const num1 = 0;
@@ -112,4 +143,9 @@ Test 1: Returnerar undefined, false är inget tal.
 Test 2: Returnerar undefined, "0" är inget tal det är text.
 Test 3: Returnerar undefined, "num1" är inget tal det är text.
 Test 5: Returnerar undefined, arg1 har inget värde och är undefined.
-Test 6: Returnerar undefined, inga argument har skickats.*/
+Test 6: Returnerar undefined, inga argument har skickats.
+
+Den nya kontrollen påverkar inte resultatet av mina 6 ursprungliga tester eftersom
+inget av dem innehåller NaN. Däremot skulle ett anrop med NaN tidigare kunna
+godkännas av if-satsen och returnera NaN. Med den nya kontrollen avvisas
+värdet istället och funktionen returnerar undefined.*/

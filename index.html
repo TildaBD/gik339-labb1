@@ -10,8 +10,25 @@
     <!-- Reflektion uppgift 1:
       <script>-taggens placering har betydelse då filen läses
       av uppifrån och ner. Eftersom det är mycket kod är rekomdendation
-      att ha den längst ner i body, då allt läses in innan scriptet körs. det funkar
-      även att script i head, men då ha attributet defer som talar om att
-      köra scriptet först när html dokumentet har lästs in. -->
+      att ha den längst ner i body, då allt läses in innan scriptet körs.
+      
+      <script>-taggens attribut och placering påverkar hur JavaScript laddas ned
+      och körs. Om inget attribut finns så pausas HTML insläsnignen när javascript laddas ner
+      och körs, efter det så forstätter HTML inläsningen.
+        
+      Det funkar även att ha script i head, men då ha attributet defer. Med defer så laddas Javascript
+      ner parallelt med HTML-laddningen och talar om att köra scriptet först när html dokumentet har lästs in.
+      Det passar om script är beroende av andra element i HTML-dokumentet.
+      
+      Async attributet gör ochså att JavaScript och HTML laddas ner parallelt med varandra, men 
+      körs direkt när nerladdnigen är klar. HTML inläsningen pausas när script körs.
+      Detta funkar för fristådne script utan beroenden av andra element i HTML-dokumentet.
+      
+      Om man använder både defer och async så prioriteras async först.
+      
+      Det finns även ett attribut som heter type="module", detta attribut gör att JavaScript behandlas
+      som en modul, vilket möjliggör att kunna dela upp koden i flera filer med användning av import och export.
+      Moduler laddas parallelt med HTML och det körs efter att HTML-dokumentet har lästs in, liknade defer.
+      -->
   </body>
 </html>
